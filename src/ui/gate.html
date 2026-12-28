@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LSAT question</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="gate.css"></head>
+<body>
+<main id="main" hidden>
+  <div id="arm" aria-hidden="true"></div>
+  <div id="panel">
+  <header><span id="type"></span><span id="clock" aria-hidden="true"></span></header>
+  <div id="cols">
+    <section id="stim" tabindex="0" aria-label="Passage"></section>
+    <form id="form">
+      <fieldset><legend id="stem"></legend><div id="opts"></div></fieldset>
+      <div id="result" role="status" hidden><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path id="mark" pathLength="1"/></svg><span id="verdict"></span></h2><p id="why"></p></div>
+      <footer><button class="main" id="go" disabled>Submit</button><span id="hint">Or press A to E, then Enter</span></footer>
+    </form>
+  </div>
+  </div>
+</main>
+<div id="empty" hidden><p>You can browse again.</p><button class="main" id="more">Do another question</button></div>
+<script src="gate.js"></script>
+</body></html>

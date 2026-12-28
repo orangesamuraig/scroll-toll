@@ -1,0 +1,79 @@
+/* A toll barrier: the arm swings down, the question opens out of it, and the arm lifts when you're through. */
+html { overscroll-behavior: none; }
+html.framed, html.framed body { background: transparent; }
+main { --edge: var(--accent); position: relative; width: min(1060px, 100% - 56px); margin: 0 auto; padding-top: 7vh; }
+main.passed { --edge: var(--good); } main.held { --edge: var(--bad); }
+#arm {
+  position: relative; z-index: 1; height: 18px; margin: 0 -14px; border-radius: 9px; transform-origin: 9px 50%;
+  background: repeating-linear-gradient(115deg, var(--edge) 0 34px, #fbfaf7 34px 68px); transition: --edge .3s;
+  box-shadow: 0 3px 10px rgb(0 0 0 / .28);
+}
+#panel {
+  max-height: calc(86vh - 18px); overflow: auto; padding: 26px 40px 32px; border-radius: 0 0 20px 20px;
+  background: light-dark(rgb(250 250 249 / .87), rgb(27 27 26 / .85)); box-shadow: 0 24px 60px rgb(0 0 0 / .3);
+}
+html:not(.framed) #panel { background: light-dark(#fbfbfa, #262624); }
+header { display: flex; justify-content: space-between; color: var(--dim); font-size: 15px; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+#cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+#stim { font-size: 18px; line-height: 1.6; white-space: pre-line; text-wrap: pretty; position: sticky; top: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 14px; font-size: 18px; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+.opt { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 9px 12px; margin: 0 -12px 3px; border-radius: 10px; cursor: pointer; position: relative; transition: background-color .15s; }
+.opt:hover, .opt:has(:checked) { background-color: var(--raise); }
+.opt input { position: absolute; opacity: 0; }
+.opt b { width: 28px; height: 28px; margin-top: -2px; border: 1.5px solid var(--dim); border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 650; line-height: 1; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.opt:has(:checked) b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: scale(1.1); }
+.opt:has(:focus-visible) { outline: 2px solid var(--accent); }
+.done .opt { cursor: default; background-color: transparent; }
+.done .opt.right { background: linear-gradient(var(--good-bg), var(--good-bg)) no-repeat 0 0 / 100% 100%; } .done .opt.right b { background: var(--good); border-color: var(--good); color: var(--bg); }
+.done .opt.miss { background-color: var(--bad-bg); } .done .opt.miss b { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+#result { margin-top: 18px; }
+#result h2 { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 6px; } #result p { margin: 0; text-wrap: pretty; }
+#result svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } #mark { stroke-dasharray: 1; }
+.ok h2 { color: var(--good); } .no h2 { color: var(--bad); }
+footer { display: flex; align-items: center; gap: 16px; margin-top: 20px; scroll-margin-bottom: 32px; }
+footer button { white-space: nowrap; flex: none; }
+#hint { color: var(--dim); font-size: 15px; }
+#empty { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; font-size: 24px; font-weight: 650; } #empty p { margin: 0; } #empty button { font-size: 16px; }
+@media (max-width: 820px) { main { width: calc(100% - 36px); padding-top: 4vh; } #arm { margin: 0 -8px; } #panel { max-height: calc(92vh - 18px); padding: 20px 22px 24px; } #cols { grid-template-columns: 1fr; gap: 20px; } #stim { position: static; } }
+
+@property --edge { syntax: "<color>"; inherits: true; initial-value: #a94a28; }
+main { transition: --edge .35s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* arrival */
+  [data-play=enter] #arm { animation: drop .72s both; }
+  [data-play=enter] #panel { animation: open .5s .34s cubic-bezier(.16, 1, .3, 1) both; }
+  [data-play=next] #panel { animation: open .5s cubic-bezier(.16, 1, .3, 1) both; }
+  [data-play=next] #arm { animation: knock .4s both; }
+  [data-play=enter] .opt { animation: rise .4s calc(.5s + var(--i) * 45ms) cubic-bezier(.16, 1, .3, 1) both; }
+  [data-play=next] .opt { animation: rise .4s calc(.12s + var(--i) * 45ms) cubic-bezier(.16, 1, .3, 1) both; }
+  /* right: the row fills, the tick draws, the arm hops as if about to lift */
+  [data-play=ok] #arm { animation: hop .7s both; }
+  [data-play=ok] .opt.right { animation: fill .45s cubic-bezier(.2, .8, .2, 1) both; }
+  [data-play=ok] .opt.right b { animation: pop .5s both; }
+  [data-play=ok] #mark { animation: draw .35s .2s ease-out both; }
+  [data-play=ok] #result { animation: rise .4s .12s cubic-bezier(.16, 1, .3, 1) both; }
+  /* wrong: the arm rattles and stays down, your row shakes, then the right row fills */
+  [data-play=no] #arm { animation: rattle .55s both; }
+  [data-play=no] .opt.miss { animation: shake .45s both; }
+  [data-play=no] .opt.right { animation: fill .5s .5s cubic-bezier(.2, .8, .2, 1) both; }
+  [data-play=no] .opt.right b { animation: reveal .5s .5s both; }
+  [data-play=no] #mark { animation: draw .35s .45s ease-out both; }
+  [data-play=no] #result { animation: rise .4s .35s cubic-bezier(.16, 1, .3, 1) both; }
+  /* through (640 ms, same as EXIT_MS in content.js) */
+  [data-play=exit] #panel { animation: open .26s cubic-bezier(.5, 0, .8, .4) reverse both; pointer-events: none; }
+  [data-play=exit] #arm { animation: lift .42s .2s cubic-bezier(.6, 0, .8, .5) both; }
+}
+@keyframes drop { 0% { transform: rotate(-88deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 50% { transform: rotate(0); animation-timing-function: ease-out; } 64% { transform: rotate(-4.5deg); animation-timing-function: ease-in; } 78% { transform: rotate(0); animation-timing-function: ease-out; } 88% { transform: rotate(-1.2deg); animation-timing-function: ease-in; } 100% { transform: rotate(0); } }
+@keyframes open { from { clip-path: inset(0 -70px 100% -70px); transform: translateY(-10px); } to { clip-path: inset(0 -70px -90px -70px); transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes hop { 0%, 100% { transform: rotate(0); } 32% { transform: rotate(-3deg); animation-timing-function: ease-in; } 62% { transform: rotate(0); animation-timing-function: ease-out; } 80% { transform: rotate(-.7deg); animation-timing-function: ease-in; } }
+@keyframes knock { 30% { transform: translateY(4px); } }
+@keyframes rattle { 12% { transform: rotate(-1.5deg); } 28% { transform: rotate(1deg); } 44% { transform: rotate(-.8deg); } 60% { transform: rotate(.5deg); } 78% { transform: rotate(-.25deg); } }
+@keyframes shake { 15% { transform: translateX(-9px); } 32% { transform: translateX(7px); } 50% { transform: translateX(-5px); } 68% { transform: translateX(3px); } 84% { transform: translateX(-1px); } }
+@keyframes fill { from { background-size: 0% 100%; } }
+@keyframes pop { 0% { transform: scale(.7); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@keyframes reveal { 0% { background: transparent; border-color: var(--dim); color: var(--ink); } 45% { transform: scale(1.28); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lift { to { transform: rotate(-88deg); opacity: 0; } }

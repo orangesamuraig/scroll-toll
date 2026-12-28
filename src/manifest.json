@@ -1,0 +1,65 @@
+{
+  "manifest_version": 2,
+  "name": "Scroll Toll",
+  "version": "1.1.0",
+  "description": "Interrupts scrolling on the sites you choose with an LSAT-style question. Answer it to keep going.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scroll-toll@orangesamuraig",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "scripting"
+  ],
+  "background": {
+    "scripts": [
+      "sites.js",
+      "bank.js",
+      "engine.js",
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://*.reddit.com/*",
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "sites.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    "ui/gate.html"
+  ],
+  "browser_action": {
+    "default_title": "Scroll Toll",
+    "default_icon": "icon.svg",
+    "default_popup": "ui/panel.html"
+  },
+  "options_ui": {
+    "page": "ui/panel.html",
+    "open_in_tab": true
+  },
+  "optional_permissions": [
+    "*://*/*"
+  ]
+}

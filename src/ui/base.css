@@ -1,0 +1,17 @@
+@font-face { font-family: Bricolage; src: url(font/latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f1f1ef, #1b1b1a); --raise: light-dark(#e6e6e2, #373734); --ink: light-dark(#1c1b19, #f2f1ec);
+  --dim: light-dark(#54524c, #bdbab0); --line: light-dark(#cfcec8, #4b4a45); --accent: light-dark(#a94a28, #e58a6b);
+  --on-accent: light-dark(#ffffff, #201a17); --good: light-dark(#23653a, #8fd0a0); --good-bg: light-dark(#d9ecdc, #24432d);
+  --bad: light-dark(#a02a2a, #f2a39b); --bad-bg: light-dark(#f6dfdb, #4f2925);
+  --font: Bricolage, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); }
+button, input { font: inherit; } button { cursor: pointer; }
+button.main { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; padding: 11px 20px; font-weight: 650; transition: transform .12s, background-color .2s; }
+button.main:not(:disabled):hover { background: color-mix(in oklab, var(--accent), var(--ink) 14%); } button.main:not(:disabled):active { transform: scale(.97); }
+button.main:disabled { background: var(--raise); color: var(--dim); cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
