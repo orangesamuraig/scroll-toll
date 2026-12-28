@@ -2,7 +2,28 @@
 
 A Firefox extension that interrupts scrolling with an LSAT-style question. Answer it to keep browsing.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/question-dark.png">
+  <img src="images/question-light.png" alt="A question about red book covers over a blurred feed, under a striped toll barrier">
+</picture>
+
 It covers YouTube, Reddit and Instagram, plus any site you add in the settings. Only active scrolling counts, and a question appears at a random point between 3 and 8 minutes by default.
+
+If you miss one, the explanation stays up for 15 seconds before you can go on.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/answer-dark.png">
+  <img src="images/answer-light.png" alt="The same question after a wrong answer, with the right choice in green and an explanation below">
+</picture>
+
+The toolbar button opens the settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/settings-dark.png">
+  <img src="images/settings-light.png" alt="Settings with switches for YouTube, Reddit and Instagram, and how often to ask" width="360">
+</picture>
+
+The feed in these screenshots is made up.
 
 ## Run it
 
